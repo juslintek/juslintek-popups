@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Popup;
+namespace Juslintek\Popups;
 
 defined('ABSPATH') || exit;
 
@@ -10,16 +10,16 @@ defined('ABSPATH') || exit;
  */
 final class MetaBox {
 
-    private const NONCE_ACTION = 'gratis_popup_save_meta';
-    private const NONCE_FIELD  = 'gratis_popup_meta_nonce';
+    private const NONCE_ACTION = 'juslintek_popups_save_meta';
+    private const NONCE_FIELD  = 'juslintek_popups_meta_nonce';
 
     /**
      * Register the meta box on the popup edit screen.
      */
     public static function register(): void {
         add_meta_box(
-            'gratis-popup-settings',
-            __('Popup Settings', 'gratis-popup'),
+            'juslintek-popups-settings',
+            __('Popup Settings', 'juslintek-popups'),
             [__CLASS__, 'render'],
             PopupPostType::POST_TYPE,
             'normal',
@@ -47,48 +47,48 @@ final class MetaBox {
     public static function render(\WP_Post $post): void {
         wp_nonce_field(self::NONCE_ACTION, self::NONCE_FIELD);
 
-        $trigger    = (string) self::meta($post->ID, '_gp_trigger');
-        $delay      = (int) self::meta($post->ID, '_gp_delay');
-        $scroll     = (int) self::meta($post->ID, '_gp_scroll_percent');
-        $selector   = (string) self::meta($post->ID, '_gp_click_selector');
-        $position   = (string) self::meta($post->ID, '_gp_position');
-        $animation  = (string) self::meta($post->ID, '_gp_animation');
-        $overlay    = (int) self::meta($post->ID, '_gp_overlay');
-        $frequency  = (int) self::meta($post->ID, '_gp_frequency_days');
-        $targetType = (string) self::meta($post->ID, '_gp_target_type');
-        $targetIds  = (string) self::meta($post->ID, '_gp_target_ids');
+        $trigger    = (string) self::meta($post->ID, '_juslintek_popup_trigger');
+        $delay      = (int) self::meta($post->ID, '_juslintek_popup_delay');
+        $scroll     = (int) self::meta($post->ID, '_juslintek_popup_scroll_percent');
+        $selector   = (string) self::meta($post->ID, '_juslintek_popup_click_selector');
+        $position   = (string) self::meta($post->ID, '_juslintek_popup_position');
+        $animation  = (string) self::meta($post->ID, '_juslintek_popup_animation');
+        $overlay    = (int) self::meta($post->ID, '_juslintek_popup_overlay');
+        $frequency  = (int) self::meta($post->ID, '_juslintek_popup_frequency_days');
+        $targetType = (string) self::meta($post->ID, '_juslintek_popup_target_type');
+        $targetIds  = (string) self::meta($post->ID, '_juslintek_popup_target_ids');
 
         $triggers = [
-            'time'   => __('Time delay', 'gratis-popup'),
-            'scroll' => __('Scroll percentage', 'gratis-popup'),
-            'exit'   => __('Exit intent', 'gratis-popup'),
-            'click'  => __('Element click', 'gratis-popup'),
+            'time'   => __('Time delay', 'juslintek-popups'),
+            'scroll' => __('Scroll percentage', 'juslintek-popups'),
+            'exit'   => __('Exit intent', 'juslintek-popups'),
+            'click'  => __('Element click', 'juslintek-popups'),
         ];
         $positions = [
-            'center'       => __('Center', 'gratis-popup'),
-            'top'          => __('Top bar', 'gratis-popup'),
-            'bottom-right' => __('Bottom right (slide-in)', 'gratis-popup'),
-            'bottom-left'  => __('Bottom left (slide-in)', 'gratis-popup'),
+            'center'       => __('Center', 'juslintek-popups'),
+            'top'          => __('Top bar', 'juslintek-popups'),
+            'bottom-right' => __('Bottom right (slide-in)', 'juslintek-popups'),
+            'bottom-left'  => __('Bottom left (slide-in)', 'juslintek-popups'),
         ];
         $animations = [
-            'fade'  => __('Fade', 'gratis-popup'),
-            'slide' => __('Slide', 'gratis-popup'),
-            'scale' => __('Scale', 'gratis-popup'),
-            'none'  => __('None', 'gratis-popup'),
+            'fade'  => __('Fade', 'juslintek-popups'),
+            'slide' => __('Slide', 'juslintek-popups'),
+            'scale' => __('Scale', 'juslintek-popups'),
+            'none'  => __('None', 'juslintek-popups'),
         ];
         $targets = [
-            'all'      => __('Entire site', 'gratis-popup'),
-            'front'    => __('Front page only', 'gratis-popup'),
-            'posts'    => __('All single posts', 'gratis-popup'),
-            'pages'    => __('All pages', 'gratis-popup'),
-            'specific' => __('Specific post/page IDs', 'gratis-popup'),
+            'all'      => __('Entire site', 'juslintek-popups'),
+            'front'    => __('Front page only', 'juslintek-popups'),
+            'posts'    => __('All single posts', 'juslintek-popups'),
+            'pages'    => __('All pages', 'juslintek-popups'),
+            'specific' => __('Specific post/page IDs', 'juslintek-popups'),
         ];
 
         echo '<table class="form-table" role="presentation"><tbody>';
 
         // Trigger.
-        echo '<tr><th scope="row"><label for="gp_trigger">' . esc_html__('Trigger', 'gratis-popup') . '</label></th><td>';
-        echo '<select name="gp_trigger" id="gp_trigger">';
+        echo '<tr><th scope="row"><label for="juslintek_popup_trigger">' . esc_html__('Trigger', 'juslintek-popups') . '</label></th><td>';
+        echo '<select name="juslintek_popup_trigger" id="juslintek_popup_trigger">';
         foreach ($triggers as $value => $label) {
             echo '<option value="' . esc_attr($value) . '"' . selected($trigger, $value, false) . '>' . esc_html($label) . '</option>';
         }
@@ -96,26 +96,26 @@ final class MetaBox {
         echo '</td></tr>';
 
         // Time delay.
-        echo '<tr><th scope="row"><label for="gp_delay">' . esc_html__('Delay (seconds)', 'gratis-popup') . '</label></th><td>';
-        echo '<input type="number" min="0" name="gp_delay" id="gp_delay" value="' . esc_attr((string) $delay) . '" class="small-text"> ';
-        echo '<span class="description">' . esc_html__('Used with the “Time delay” trigger.', 'gratis-popup') . '</span>';
+        echo '<tr><th scope="row"><label for="juslintek_popup_delay">' . esc_html__('Delay (seconds)', 'juslintek-popups') . '</label></th><td>';
+        echo '<input type="number" min="0" name="juslintek_popup_delay" id="juslintek_popup_delay" value="' . esc_attr((string) $delay) . '" class="small-text"> ';
+        echo '<span class="description">' . esc_html__('Used with the “Time delay” trigger.', 'juslintek-popups') . '</span>';
         echo '</td></tr>';
 
         // Scroll percent.
-        echo '<tr><th scope="row"><label for="gp_scroll_percent">' . esc_html__('Scroll depth (%)', 'gratis-popup') . '</label></th><td>';
-        echo '<input type="number" min="0" max="100" name="gp_scroll_percent" id="gp_scroll_percent" value="' . esc_attr((string) $scroll) . '" class="small-text"> ';
-        echo '<span class="description">' . esc_html__('Used with the “Scroll percentage” trigger.', 'gratis-popup') . '</span>';
+        echo '<tr><th scope="row"><label for="juslintek_popup_scroll_percent">' . esc_html__('Scroll depth (%)', 'juslintek-popups') . '</label></th><td>';
+        echo '<input type="number" min="0" max="100" name="juslintek_popup_scroll_percent" id="juslintek_popup_scroll_percent" value="' . esc_attr((string) $scroll) . '" class="small-text"> ';
+        echo '<span class="description">' . esc_html__('Used with the “Scroll percentage” trigger.', 'juslintek-popups') . '</span>';
         echo '</td></tr>';
 
         // Click selector.
-        echo '<tr><th scope="row"><label for="gp_click_selector">' . esc_html__('Click selector', 'gratis-popup') . '</label></th><td>';
-        echo '<input type="text" name="gp_click_selector" id="gp_click_selector" value="' . esc_attr($selector) . '" class="regular-text" placeholder=".open-popup, #signup-btn"> ';
-        echo '<p class="description">' . esc_html__('CSS selector that opens the popup. Used with the “Element click” trigger.', 'gratis-popup') . '</p>';
+        echo '<tr><th scope="row"><label for="juslintek_popup_click_selector">' . esc_html__('Click selector', 'juslintek-popups') . '</label></th><td>';
+        echo '<input type="text" name="juslintek_popup_click_selector" id="juslintek_popup_click_selector" value="' . esc_attr($selector) . '" class="regular-text" placeholder=".open-popup, #signup-btn"> ';
+        echo '<p class="description">' . esc_html__('CSS selector that opens the popup. Used with the “Element click” trigger.', 'juslintek-popups') . '</p>';
         echo '</td></tr>';
 
         // Position.
-        echo '<tr><th scope="row"><label for="gp_position">' . esc_html__('Position', 'gratis-popup') . '</label></th><td>';
-        echo '<select name="gp_position" id="gp_position">';
+        echo '<tr><th scope="row"><label for="juslintek_popup_position">' . esc_html__('Position', 'juslintek-popups') . '</label></th><td>';
+        echo '<select name="juslintek_popup_position" id="juslintek_popup_position">';
         foreach ($positions as $value => $label) {
             echo '<option value="' . esc_attr($value) . '"' . selected($position, $value, false) . '>' . esc_html($label) . '</option>';
         }
@@ -123,8 +123,8 @@ final class MetaBox {
         echo '</td></tr>';
 
         // Animation.
-        echo '<tr><th scope="row"><label for="gp_animation">' . esc_html__('Animation', 'gratis-popup') . '</label></th><td>';
-        echo '<select name="gp_animation" id="gp_animation">';
+        echo '<tr><th scope="row"><label for="juslintek_popup_animation">' . esc_html__('Animation', 'juslintek-popups') . '</label></th><td>';
+        echo '<select name="juslintek_popup_animation" id="juslintek_popup_animation">';
         foreach ($animations as $value => $label) {
             echo '<option value="' . esc_attr($value) . '"' . selected($animation, $value, false) . '>' . esc_html($label) . '</option>';
         }
@@ -132,20 +132,20 @@ final class MetaBox {
         echo '</td></tr>';
 
         // Overlay.
-        echo '<tr><th scope="row">' . esc_html__('Overlay', 'gratis-popup') . '</th><td>';
-        echo '<label><input type="checkbox" name="gp_overlay" value="1"' . checked($overlay, 1, false) . '> ';
-        echo esc_html__('Dim the page behind the popup (modal behaviour).', 'gratis-popup') . '</label>';
+        echo '<tr><th scope="row">' . esc_html__('Overlay', 'juslintek-popups') . '</th><td>';
+        echo '<label><input type="checkbox" name="juslintek_popup_overlay" value="1"' . checked($overlay, 1, false) . '> ';
+        echo esc_html__('Dim the page behind the popup (modal behaviour).', 'juslintek-popups') . '</label>';
         echo '</td></tr>';
 
         // Frequency cap.
-        echo '<tr><th scope="row"><label for="gp_frequency_days">' . esc_html__('Frequency cap (days)', 'gratis-popup') . '</label></th><td>';
-        echo '<input type="number" min="0" name="gp_frequency_days" id="gp_frequency_days" value="' . esc_attr((string) $frequency) . '" class="small-text"> ';
-        echo '<p class="description">' . esc_html__('After a visitor closes the popup, hide it for this many days (cookie based). 0 = show once per session, until closed.', 'gratis-popup') . '</p>';
+        echo '<tr><th scope="row"><label for="juslintek_popup_frequency_days">' . esc_html__('Frequency cap (days)', 'juslintek-popups') . '</label></th><td>';
+        echo '<input type="number" min="0" name="juslintek_popup_frequency_days" id="juslintek_popup_frequency_days" value="' . esc_attr((string) $frequency) . '" class="small-text"> ';
+        echo '<p class="description">' . esc_html__('After a visitor closes the popup, hide it for this many days (cookie based). 0 = show once per session, until closed.', 'juslintek-popups') . '</p>';
         echo '</td></tr>';
 
         // Target type.
-        echo '<tr><th scope="row"><label for="gp_target_type">' . esc_html__('Show on', 'gratis-popup') . '</label></th><td>';
-        echo '<select name="gp_target_type" id="gp_target_type">';
+        echo '<tr><th scope="row"><label for="juslintek_popup_target_type">' . esc_html__('Show on', 'juslintek-popups') . '</label></th><td>';
+        echo '<select name="juslintek_popup_target_type" id="juslintek_popup_target_type">';
         foreach ($targets as $value => $label) {
             echo '<option value="' . esc_attr($value) . '"' . selected($targetType, $value, false) . '>' . esc_html($label) . '</option>';
         }
@@ -153,9 +153,9 @@ final class MetaBox {
         echo '</td></tr>';
 
         // Target IDs.
-        echo '<tr><th scope="row"><label for="gp_target_ids">' . esc_html__('Specific IDs', 'gratis-popup') . '</label></th><td>';
-        echo '<input type="text" name="gp_target_ids" id="gp_target_ids" value="' . esc_attr($targetIds) . '" class="regular-text" placeholder="12, 34, 56"> ';
-        echo '<p class="description">' . esc_html__('Comma-separated post/page IDs. Used with the “Specific post/page IDs” target.', 'gratis-popup') . '</p>';
+        echo '<tr><th scope="row"><label for="juslintek_popup_target_ids">' . esc_html__('Specific IDs', 'juslintek-popups') . '</label></th><td>';
+        echo '<input type="text" name="juslintek_popup_target_ids" id="juslintek_popup_target_ids" value="' . esc_attr($targetIds) . '" class="regular-text" placeholder="12, 34, 56"> ';
+        echo '<p class="description">' . esc_html__('Comma-separated post/page IDs. Used with the “Specific post/page IDs” target.', 'juslintek-popups') . '</p>';
         echo '</td></tr>';
 
         echo '</tbody></table>';
@@ -164,11 +164,23 @@ final class MetaBox {
     /**
      * Persist the meta box values.
      *
-     * @param int      $post_id Saved post ID.
-     * @param \WP_Post $post    Saved post object.
+     * @param int|string    $post_id Saved post ID.
+     * @param \WP_Post|null $post    Saved post object.
      */
-    public static function save(int $post_id, \WP_Post $post): void {
+    public static function save($post_id, $post = null): void {
         if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
+            return;
+        }
+
+        $post_id = (int) $post_id;
+        if ($post_id <= 0) {
+            return;
+        }
+
+        if (!$post instanceof \WP_Post) {
+            $post = get_post($post_id);
+        }
+        if (!$post instanceof \WP_Post) {
             return;
         }
 
@@ -187,43 +199,22 @@ final class MetaBox {
             return;
         }
 
-        $trigger = isset($_POST['gp_trigger'])
-            ? sanitize_key(wp_unslash($_POST['gp_trigger']))
-            : 'time';
-        $trigger = in_array($trigger, ['time', 'scroll', 'exit', 'click'], true) ? $trigger : 'time';
+        $trigger     = PopupPostType::sanitizeTrigger(isset($_POST['juslintek_popup_trigger']) ? sanitize_key(wp_unslash($_POST['juslintek_popup_trigger'])) : 'time');
+        $position    = PopupPostType::sanitizePosition(isset($_POST['juslintek_popup_position']) ? sanitize_key(wp_unslash($_POST['juslintek_popup_position'])) : 'center');
+        $animation   = PopupPostType::sanitizeAnimation(isset($_POST['juslintek_popup_animation']) ? sanitize_key(wp_unslash($_POST['juslintek_popup_animation'])) : 'fade');
+        $target_type = PopupPostType::sanitizeTargetType(isset($_POST['juslintek_popup_target_type']) ? sanitize_key(wp_unslash($_POST['juslintek_popup_target_type'])) : 'all');
+        $selector    = isset($_POST['juslintek_popup_click_selector']) ? sanitize_text_field(wp_unslash($_POST['juslintek_popup_click_selector'])) : '';
+        $target_ids  = PopupPostType::sanitizeTargetIds(isset($_POST['juslintek_popup_target_ids']) ? sanitize_text_field(wp_unslash($_POST['juslintek_popup_target_ids'])) : '');
 
-        $position = isset($_POST['gp_position'])
-            ? sanitize_key(wp_unslash($_POST['gp_position']))
-            : 'center';
-        $position = in_array($position, ['center', 'top', 'bottom-right', 'bottom-left'], true) ? $position : 'center';
-
-        $animation = isset($_POST['gp_animation'])
-            ? sanitize_key(wp_unslash($_POST['gp_animation']))
-            : 'fade';
-        $animation = in_array($animation, ['fade', 'slide', 'scale', 'none'], true) ? $animation : 'fade';
-
-        $target_type = isset($_POST['gp_target_type'])
-            ? sanitize_key(wp_unslash($_POST['gp_target_type']))
-            : 'all';
-        $target_type = in_array($target_type, ['all', 'front', 'posts', 'pages', 'specific'], true) ? $target_type : 'all';
-
-        $selector = isset($_POST['gp_click_selector'])
-            ? sanitize_text_field(wp_unslash($_POST['gp_click_selector']))
-            : '';
-
-        // Normalise the comma-separated ID list to digits only.
-        $raw_ids    = isset($_POST['gp_target_ids']) ? sanitize_text_field(wp_unslash($_POST['gp_target_ids'])) : '';
-        $target_ids = implode(',', array_filter(array_map('absint', explode(',', $raw_ids))));
-
-        update_post_meta($post_id, '_gp_trigger', $trigger);
-        update_post_meta($post_id, '_gp_delay', isset($_POST['gp_delay']) ? absint(wp_unslash($_POST['gp_delay'])) : 5);
-        update_post_meta($post_id, '_gp_scroll_percent', isset($_POST['gp_scroll_percent']) ? min(100, absint(wp_unslash($_POST['gp_scroll_percent']))) : 50);
-        update_post_meta($post_id, '_gp_click_selector', $selector);
-        update_post_meta($post_id, '_gp_position', $position);
-        update_post_meta($post_id, '_gp_animation', $animation);
-        update_post_meta($post_id, '_gp_overlay', isset($_POST['gp_overlay']) ? 1 : 0);
-        update_post_meta($post_id, '_gp_frequency_days', isset($_POST['gp_frequency_days']) ? absint(wp_unslash($_POST['gp_frequency_days'])) : 0);
-        update_post_meta($post_id, '_gp_target_type', $target_type);
-        update_post_meta($post_id, '_gp_target_ids', $target_ids);
+        update_post_meta($post_id, '_juslintek_popup_trigger', $trigger);
+        update_post_meta($post_id, '_juslintek_popup_delay', isset($_POST['juslintek_popup_delay']) ? absint(wp_unslash($_POST['juslintek_popup_delay'])) : 5);
+        update_post_meta($post_id, '_juslintek_popup_scroll_percent', PopupPostType::sanitizeScrollPercent(isset($_POST['juslintek_popup_scroll_percent']) ? absint(wp_unslash($_POST['juslintek_popup_scroll_percent'])) : 50));
+        update_post_meta($post_id, '_juslintek_popup_click_selector', $selector);
+        update_post_meta($post_id, '_juslintek_popup_position', $position);
+        update_post_meta($post_id, '_juslintek_popup_animation', $animation);
+        update_post_meta($post_id, '_juslintek_popup_overlay', isset($_POST['juslintek_popup_overlay']) ? 1 : 0);
+        update_post_meta($post_id, '_juslintek_popup_frequency_days', isset($_POST['juslintek_popup_frequency_days']) ? absint(wp_unslash($_POST['juslintek_popup_frequency_days'])) : 0);
+        update_post_meta($post_id, '_juslintek_popup_target_type', $target_type);
+        update_post_meta($post_id, '_juslintek_popup_target_ids', $target_ids);
     }
 }

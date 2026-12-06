@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Popup;
+namespace Juslintek\Popups;
 
 defined('ABSPATH') || exit;
 
@@ -67,7 +67,7 @@ final class Renderer {
      * Evaluate a popup's page-targeting rule against the current query.
      */
     private static function matchesTarget(int $popup_id): bool {
-        $type = (string) get_post_meta($popup_id, '_gp_target_type', true);
+        $type = (string) get_post_meta($popup_id, '_juslintek_popup_target_type', true);
         $type = '' !== $type ? $type : 'all';
 
         switch ($type) {
@@ -78,7 +78,7 @@ final class Renderer {
             case 'pages':
                 return is_page();
             case 'specific':
-                $ids = array_filter(array_map('absint', explode(',', (string) get_post_meta($popup_id, '_gp_target_ids', true))));
+                $ids = array_filter(array_map('absint', explode(',', (string) get_post_meta($popup_id, '_juslintek_popup_target_ids', true))));
                 $current = (int) get_queried_object_id();
                 return $current > 0 && in_array($current, $ids, true);
             case 'all':
@@ -96,17 +96,17 @@ final class Renderer {
         }
 
         wp_enqueue_style(
-            'gratis-popup',
-            GRATIS_POPUP_URL . 'assets/popup.css',
+            'juslintek-popups',
+            JUSLINTEK_POPUPS_URL . 'assets/popup.css',
             [],
-            GRATIS_POPUP_VERSION
+            JUSLINTEK_POPUPS_VERSION
         );
 
         wp_enqueue_script(
-            'gratis-popup',
-            GRATIS_POPUP_URL . 'assets/popup.js',
+            'juslintek-popups',
+            JUSLINTEK_POPUPS_URL . 'assets/popup.js',
             [],
-            GRATIS_POPUP_VERSION,
+            JUSLINTEK_POPUPS_VERSION,
             true
         );
     }
@@ -130,37 +130,37 @@ final class Renderer {
      */
     private static function renderOne(\WP_Post $popup): void {
         $id        = (int) $popup->ID;
-        $trigger   = (string) (get_post_meta($id, '_gp_trigger', true) ?: 'time');
-        $delay     = (int) (get_post_meta($id, '_gp_delay', true) ?: 0);
-        $scroll    = (int) (get_post_meta($id, '_gp_scroll_percent', true) ?: 0);
-        $selector  = (string) get_post_meta($id, '_gp_click_selector', true);
-        $position  = (string) (get_post_meta($id, '_gp_position', true) ?: 'center');
-        $animation = (string) (get_post_meta($id, '_gp_animation', true) ?: 'fade');
-        $overlay   = (int) get_post_meta($id, '_gp_overlay', true);
+        $trigger   = (string) (get_post_meta($id, '_juslintek_popup_trigger', true) ?: 'time');
+        $delay     = (int) (get_post_meta($id, '_juslintek_popup_delay', true) ?: 0);
+        $scroll    = (int) (get_post_meta($id, '_juslintek_popup_scroll_percent', true) ?: 0);
+        $selector  = (string) get_post_meta($id, '_juslintek_popup_click_selector', true);
+        $position  = (string) (get_post_meta($id, '_juslintek_popup_position', true) ?: 'center');
+        $animation = (string) (get_post_meta($id, '_juslintek_popup_animation', true) ?: 'fade');
+        $overlay   = (int) get_post_meta($id, '_juslintek_popup_overlay', true);
 
-        $frequency = get_post_meta($id, '_gp_frequency_days', true);
+        $frequency = get_post_meta($id, '_juslintek_popup_frequency_days', true);
         $frequency = '' === $frequency ? Settings::get_int('default_frequency', 0) : (int) $frequency;
 
         $position_classes = [
-            'center'       => 'gratis-popup--center',
-            'top'          => 'gratis-popup--top',
-            'bottom-right' => 'gratis-popup--br',
-            'bottom-left'  => 'gratis-popup--bl',
+            'center'       => 'juslintek-popup--center',
+            'top'          => 'juslintek-popup--top',
+            'bottom-right' => 'juslintek-popup--br',
+            'bottom-left'  => 'juslintek-popup--bl',
         ];
-        $pos_class = $position_classes[$position] ?? 'gratis-popup--center';
+        $pos_class = $position_classes[$position] ?? 'juslintek-popup--center';
 
-        $title_id    = 'gratis-popup-title-' . $id;
+        $title_id    = 'juslintek-popup-title-' . $id;
         $has_title   = '' !== trim((string) $popup->post_title);
         $content     = do_shortcode(wpautop(wptexturize(do_blocks((string) $popup->post_content))));
-        $close_label = __('Close dialog', 'gratis-popup');
+        $close_label = __('Close dialog', 'juslintek-popups');
 
-        $wrapper_classes = 'gratis-popup-root';
+        $wrapper_classes = 'juslintek-popup-root';
         if ($overlay) {
-            $wrapper_classes .= ' gratis-popup-root--overlay';
+            $wrapper_classes .= ' juslintek-popup-root--overlay';
         }
 
         printf(
-            '<div class="%1$s" id="gratis-popup-%2$d" data-popup-id="%2$d" data-trigger="%3$s" data-delay="%4$d" data-scroll="%5$d" data-selector="%6$s" data-frequency="%7$d" data-animation="%8$s" data-overlay="%9$d" hidden>',
+            '<div class="%1$s" id="juslintek-popup-%2$d" data-popup-id="%2$d" data-trigger="%3$s" data-delay="%4$d" data-scroll="%5$d" data-selector="%6$s" data-frequency="%7$d" data-animation="%8$s" data-overlay="%9$d" hidden>',
             esc_attr($wrapper_classes),
             absint($id),
             esc_attr($trigger),
@@ -173,29 +173,29 @@ final class Renderer {
         );
 
         printf(
-            '<div class="gratis-popup %1$s gratis-popup--anim-%2$s" role="dialog" aria-modal="%3$s"%4$s tabindex="-1">',
+            '<div class="juslintek-popup %1$s juslintek-popup--anim-%2$s" role="dialog" aria-modal="%3$s"%4$s tabindex="-1">',
             esc_attr($pos_class),
             esc_attr($animation),
             $overlay ? 'true' : 'false',
-            $has_title ? ' aria-labelledby="' . esc_attr($title_id) . '"' : ' aria-label="' . esc_attr__('Promotion', 'gratis-popup') . '"'
+            $has_title ? ' aria-labelledby="' . esc_attr($title_id) . '"' : ' aria-label="' . esc_attr__('Promotion', 'juslintek-popups') . '"'
         );
 
         printf(
-            '<button type="button" class="gratis-popup-close" aria-label="%1$s" data-popup-close>&times;</button>',
+            '<button type="button" class="juslintek-popup-close" aria-label="%1$s" data-popup-close>&times;</button>',
             esc_attr($close_label)
         );
 
         if ($has_title) {
             printf(
-                '<h2 class="gratis-popup-title" id="%1$s">%2$s</h2>',
+                '<h2 class="juslintek-popup-title" id="%1$s">%2$s</h2>',
                 esc_attr($title_id),
                 esc_html($popup->post_title)
             );
         }
 
-        echo '<div class="gratis-popup-content">' . wp_kses_post($content) . '</div>';
+        echo '<div class="juslintek-popup-content">' . wp_kses_post($content) . '</div>';
 
-        echo '</div>'; // .gratis-popup
-        echo '</div>'; // .gratis-popup-root
+        echo '</div>'; // .juslintek-popup
+        echo '</div>'; // .juslintek-popup-root
     }
 }

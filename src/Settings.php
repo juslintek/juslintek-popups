@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Popup;
+namespace Juslintek\Popups;
 
 defined('ABSPATH') || exit;
 
@@ -11,11 +11,11 @@ defined('ABSPATH') || exit;
 final class Settings {
 
     /** Option name holding all global settings. */
-    public const OPTION = 'gratis_popup_settings';
+    public const OPTION = 'juslintek_popups_settings';
 
     /** Settings group / page slug. */
-    private const GROUP = 'gratis_popup_settings_group';
-    private const PAGE  = 'gratis-popup-settings';
+    private const GROUP = 'juslintek_popups_settings_group';
+    private const PAGE  = 'juslintek-popups-settings';
 
     /**
      * Default values for every global setting.
@@ -65,8 +65,8 @@ final class Settings {
     public static function register_menu(): void {
         add_submenu_page(
             'edit.php?post_type=' . PopupPostType::POST_TYPE,
-            __('Popup Settings', 'gratis-popup'),
-            __('Settings', 'gratis-popup'),
+            __('Popup Settings', 'juslintek-popups'),
+            __('Settings', 'juslintek-popups'),
             'manage_options',
             self::PAGE,
             [__CLASS__, 'render_page']
@@ -108,33 +108,33 @@ final class Settings {
      */
     public static function render_page(): void {
         if (!current_user_can('manage_options')) {
-            wp_die(esc_html__('You do not have permission to access this page.', 'gratis-popup'));
+            wp_die(esc_html__('You do not have permission to access this page.', 'juslintek-popups'));
         }
 
         $settings = self::all();
 
         echo '<div class="wrap">';
-        echo '<h1>' . esc_html__('Popup Settings', 'gratis-popup') . '</h1>';
-        echo '<p>' . esc_html__('Global behaviour for all Gratis popups. Per-popup triggers and display rules are configured on each popup.', 'gratis-popup') . '</p>';
+        echo '<h1>' . esc_html__('Popup Settings', 'juslintek-popups') . '</h1>';
+        echo '<p>' . esc_html__('Global behaviour for all Juslintek popups. Per-popup triggers and display rules are configured on each popup.', 'juslintek-popups') . '</p>';
 
         echo '<form method="post" action="options.php">';
         settings_fields(self::GROUP);
 
         echo '<table class="form-table" role="presentation"><tbody>';
 
-        echo '<tr><th scope="row">' . esc_html__('Enable popups', 'gratis-popup') . '</th><td>';
+        echo '<tr><th scope="row">' . esc_html__('Enable popups', 'juslintek-popups') . '</th><td>';
         echo '<label><input type="checkbox" name="' . esc_attr(self::OPTION) . '[enabled]" value="1"' . checked((int) $settings['enabled'], 1, false) . '> ';
-        echo esc_html__('Master switch — display popups on the front end.', 'gratis-popup') . '</label>';
+        echo esc_html__('Master switch — display popups on the front end.', 'juslintek-popups') . '</label>';
         echo '</td></tr>';
 
-        echo '<tr><th scope="row">' . esc_html__('Logged-in users', 'gratis-popup') . '</th><td>';
+        echo '<tr><th scope="row">' . esc_html__('Logged-in users', 'juslintek-popups') . '</th><td>';
         echo '<label><input type="checkbox" name="' . esc_attr(self::OPTION) . '[show_logged_in]" value="1"' . checked((int) $settings['show_logged_in'], 1, false) . '> ';
-        echo esc_html__('Also show popups to logged-in users.', 'gratis-popup') . '</label>';
+        echo esc_html__('Also show popups to logged-in users.', 'juslintek-popups') . '</label>';
         echo '</td></tr>';
 
-        echo '<tr><th scope="row"><label for="gp_default_frequency">' . esc_html__('Default frequency cap (days)', 'gratis-popup') . '</label></th><td>';
-        echo '<input type="number" min="0" id="gp_default_frequency" name="' . esc_attr(self::OPTION) . '[default_frequency]" value="' . esc_attr((string) (int) $settings['default_frequency']) . '" class="small-text"> ';
-        echo '<p class="description">' . esc_html__('Applied to popups that do not set their own frequency cap. 0 = once per session.', 'gratis-popup') . '</p>';
+        echo '<tr><th scope="row"><label for="juslintek_popups_default_frequency">' . esc_html__('Default frequency cap (days)', 'juslintek-popups') . '</label></th><td>';
+        echo '<input type="number" min="0" id="juslintek_popups_default_frequency" name="' . esc_attr(self::OPTION) . '[default_frequency]" value="' . esc_attr((string) (int) $settings['default_frequency']) . '" class="small-text"> ';
+        echo '<p class="description">' . esc_html__('Applied to popups that do not set their own frequency cap. 0 = once per session.', 'juslintek-popups') . '</p>';
         echo '</td></tr>';
 
         echo '</tbody></table>';

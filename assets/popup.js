@@ -1,5 +1,5 @@
 /**
- * Gratis Popup — accessible modal controller.
+ * Juslintek Popups — accessible modal controller.
  *
  * Handles trigger detection (time / scroll / exit-intent / click), an
  * accessible dialog (focus trap, ESC to close, focus restore, aria state),
@@ -35,14 +35,14 @@
 	function PopupController( root ) {
 		this.root = root;
 		this.id = root.getAttribute( 'data-popup-id' );
-		this.dialog = root.querySelector( '.gratis-popup' );
+		this.dialog = root.querySelector( '.juslintek-popup' );
 		this.trigger = root.getAttribute( 'data-trigger' ) || 'time';
 		this.delay = parseInt( root.getAttribute( 'data-delay' ), 10 ) || 0;
 		this.scroll = parseInt( root.getAttribute( 'data-scroll' ), 10 ) || 0;
 		this.selector = root.getAttribute( 'data-selector' ) || '';
 		this.frequency = parseInt( root.getAttribute( 'data-frequency' ), 10 ) || 0;
 		this.overlay = root.getAttribute( 'data-overlay' ) === '1';
-		this.cookieName = 'gratis_popup_' + this.id;
+		this.cookieName = 'juslintek_popup_' + this.id;
 		this.lastFocus = null;
 		this.open = false;
 		this.onKeydown = this.handleKeydown.bind( this );
@@ -198,7 +198,7 @@
 	};
 
 	function boot() {
-		var roots = document.querySelectorAll( '.gratis-popup-root' );
+		var roots = document.querySelectorAll( '.juslintek-popup-root' );
 		Array.prototype.forEach.call( roots, function ( root ) {
 			new PopupController( root ).init();
 		} );

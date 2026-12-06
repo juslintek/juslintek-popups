@@ -1,4 +1,4 @@
-# Agent Guidance for Gratis Popup
+# Agent Guidance for Juslintek Popups
 
 ## Visual interpretation tooling
 
@@ -9,7 +9,7 @@
 
 ## Project context
 
-Gratis Popup is a WordPress plugin for exit-intent, scroll-triggered, and timed popups and slide-ins with customizable styling.
+Juslintek Popups is a WordPress plugin for exit-intent, scroll-triggered, and timed popups and slide-ins with customizable styling.
 
 ### Key focus areas for agents
 
@@ -32,5 +32,5 @@ Gratis Popup is a WordPress plugin for exit-intent, scroll-triggered, and timed 
 
 ## Related
 
-- `https://gratis.superglobalsdevelopment.com/docs/gratis-popup/` — Gratis Popup documentation
+- `https://superglobalsdevelopment.com/wordpress-plugins/docs/juslintek-popups/` — Juslintek Popups documentation
 - `mcp-for-page-builders` — Visual auditing MCP for page builders

@@ -1,8 +1,8 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Popup\CLI;
+namespace Juslintek\Popups\CLI;
 
-use Gratis\Popup\PopupPostType;
+use Juslintek\Popups\PopupPostType;
 
 defined('ABSPATH') || exit;
 
@@ -35,8 +35,8 @@ final class PopupCommand {
                 'ID'      => $p->ID,
                 'Title'   => $p->post_title,
                 'Status'  => $p->post_status,
-                'Trigger' => get_post_meta($p->ID, '_gp_trigger', true) ?: 'time',
-                'Show on' => get_post_meta($p->ID, '_gp_target_type', true) ?: 'all',
+                'Trigger' => get_post_meta($p->ID, '_juslintek_popup_trigger', true) ?: 'time',
+                'Show on' => get_post_meta($p->ID, '_juslintek_popup_target_type', true) ?: 'all',
             ],
             $popups
         );
@@ -67,8 +67,7 @@ final class PopupCommand {
      * @param array<string,string> $assoc_args Associative args.
      */
     public function create($args, $assoc_args): void {
-        $trigger = $assoc_args['trigger'] ?? 'time';
-        $trigger = in_array($trigger, ['time', 'scroll', 'exit', 'click'], true) ? $trigger : 'time';
+        $trigger = PopupPostType::sanitizeTrigger($assoc_args['trigger'] ?? 'time');
 
         $id = wp_insert_post([
             'post_type'    => PopupPostType::POST_TYPE,
@@ -76,14 +75,14 @@ final class PopupCommand {
             'post_content' => $assoc_args['content'] ?? '<p>Subscribe to our newsletter!</p>',
             'post_status'  => 'publish',
             'meta_input'   => [
-                '_gp_trigger'        => $trigger,
-                '_gp_delay'          => isset($assoc_args['delay']) ? absint($assoc_args['delay']) : 5,
-                '_gp_position'       => 'center',
-                '_gp_animation'      => 'fade',
-                '_gp_overlay'        => 1,
-                '_gp_scroll_percent' => 50,
-                '_gp_frequency_days' => 0,
-                '_gp_target_type'    => 'all',
+                '_juslintek_popup_trigger'        => $trigger,
+                '_juslintek_popup_delay'          => isset($assoc_args['delay']) ? absint($assoc_args['delay']) : 5,
+                '_juslintek_popup_position'       => 'center',
+                '_juslintek_popup_animation'      => 'fade',
+                '_juslintek_popup_overlay'        => 1,
+                '_juslintek_popup_scroll_percent' => 50,
+                '_juslintek_popup_frequency_days' => 0,
+                '_juslintek_popup_target_type'    => 'all',
             ],
         ]);
 
